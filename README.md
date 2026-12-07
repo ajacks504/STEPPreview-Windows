@@ -2,7 +2,9 @@
 
 Native Windows 11 x64 File Explorer thumbnails and an experimental interactive Preview Pane for `.step` and `.stp` CAD files. The inherited Qt desktop viewer is available as an optional build.
 
-![STEP thumbnails and an interactive assembly preview in Windows 11 File Explorer](docs/images/steppreview-explorer.png)
+![Selecting, orbiting, panning, and zooming a STEP assembly in Windows 11 File Explorer](docs/images/steppreview-demo.gif)
+
+[View the still screenshot](docs/images/steppreview-explorer.png).
 
 The default build produces `StepThumb.dll`, a native `IInitializeWithStream` / `IThumbnailProvider` COM server, and `StepThumbWorker.exe`. The provider passes STEP bytes and receives premultiplied BGRA pixels through an unnamed shared mapping. The worker uses Open CASCADE and a CPU rasterizer. Each request has a 64 MiB input limit and renders at up to 512 × 512 pixels. Windows places the worker in a job with a 1 GiB memory limit and terminates it if it exceeds the eight-second worker deadline. Reading the incoming Explorer stream happens before that deadline starts.
 
