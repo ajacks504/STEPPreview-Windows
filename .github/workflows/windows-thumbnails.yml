@@ -1,0 +1,21 @@
+name: Windows x64 thumbnails
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download OCCT
+        shell: powershell
+        run: ./scripts/setup-deps.ps1 -ThumbnailOnly
+      - name: Build provider and worker
+        shell: powershell
+        run: ./scripts/build.ps1
+      - name: Test COM provider and worker
+        shell: powershell
+        run: ctest --test-dir build --output-on-failure
